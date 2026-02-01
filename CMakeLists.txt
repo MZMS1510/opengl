@@ -14,6 +14,11 @@ add_subdirectory(external/glfw)
 
 find_package(OpenGL REQUIRED)
 
-add_executable(opengl src/main.cpp)
+add_executable(opengl src/main.cpp external/glad/src/glad.c)
 
-target_link_libraries(opengl glfw OpenGL::GL)
+target_include_directories(opengl PRIVATE 
+  external/glad/include 
+  external/glfw/include
+)
+
+target_link_libraries(opengl glfw OpenGL::GL dl)
